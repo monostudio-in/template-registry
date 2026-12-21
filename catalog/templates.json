@@ -2,6 +2,159 @@
   "version": "1.0.0",
   "templates": [
     {
+      "id": "html",
+      "category": "web",
+      "order": 1,
+      "title": {
+        "en": "HTML / CSS / JS"
+      },
+      "description": {
+        "en": "Clean starter website with responsive styles and interactive JavaScript."
+      },
+      "tags": [
+        "html",
+        "css",
+        "js",
+        "web",
+        "frontend",
+        "starter"
+      ],
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [],
+        "native": []
+      },
+      "extensions": [
+        {
+          "publisher": "sou6900",
+          "id": "language-support.html",
+          "name": "HTML Support",
+          "detail": "Syntax highlighting, snippets, and tag completion for HTML."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "liveserver",
+          "name": "Live Server",
+          "detail": "Instant local preview with live reload in Mono Browser."
+        }
+      ],
+      "mainFile": "index.html",
+      "namePrefix": "html",
+      "post": {
+        "run": {
+          "kind": "liveserver",
+          "value": "index.html"
+        }
+      },
+      "estimate": {
+        "sizeMB": 0.1,
+        "minutes": 1,
+        "needsNetwork": false
+      },
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/html/icon.png",
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "index.html",
+            "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>My Website</title>\n  <link rel=\"stylesheet\" href=\"style.css\" />\n</head>\n<body>\n  <main class=\"card\">\n    <span class=\"badge\">Starter Template</span>\n    <h1>Hello, Web!</h1>\n    <p>Edit <code>index.html</code>, <code>style.css</code>, or <code>script.js</code> to build your site.</p>\n    <button id=\"counterBtn\" type=\"button\">Clicks: 0</button>\n  </main>\n  <script src=\"script.js\"></script>\n</body>\n</html>\n"
+          },
+          {
+            "path": "style.css",
+            "content": "* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n  padding: 24px;\n  font-family: system-ui, -apple-system, sans-serif;\n  background: #0f172a;\n  color: #e2e8f0;\n}\n\n.card {\n  width: 100%;\n  max-width: 420px;\n  padding: 28px;\n  border-radius: 16px;\n  background: #1e293b;\n  border: 1px solid rgba(148, 163, 184, 0.25);\n  text-align: center;\n}\n\n.badge {\n  display: inline-block;\n  font-size: 12px;\n  letter-spacing: 0.04em;\n  color: #38bdf8;\n  margin-bottom: 10px;\n}\n\nh1 {\n  margin: 0 0 10px;\n  font-size: 28px;\n}\n\np {\n  margin: 0 0 22px;\n  color: #94a3b8;\n  line-height: 1.5;\n}\n\ncode {\n  background: rgba(15, 23, 42, 0.6);\n  padding: 2px 6px;\n  border-radius: 4px;\n  color: #f8fafc;\n}\n\nbutton {\n  appearance: none;\n  border: none;\n  border-radius: 10px;\n  padding: 12px 22px;\n  font-size: 15px;\n  font-weight: 600;\n  color: #0f172a;\n  background: #38bdf8;\n  cursor: pointer;\n}\n"
+          },
+          {
+            "path": "script.js",
+            "content": "const btn = document.getElementById('counterBtn');\nlet count = 0;\n\nif (btn) {\n  btn.addEventListener('click', () => {\n    count += 1;\n    btn.textContent = `Clicks: ${count}`;\n  });\n}\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vanilla-js",
+      "category": "scripting",
+      "order": 2,
+      "title": {
+        "en": "Vanilla JavaScript"
+      },
+      "description": {
+        "en": "Lightweight JavaScript project ready to run with Node.js or Code Runner."
+      },
+      "tags": [
+        "javascript",
+        "js",
+        "node",
+        "scripting",
+        "starter"
+      ],
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "nodejs"
+        ],
+        "native": [
+          "nodejs"
+        ]
+      },
+      "extensions": [
+        {
+          "publisher": "sou6900",
+          "id": "code-runner",
+          "name": "Code Runner",
+          "detail": "Run JavaScript files right from the editor toolbar."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "language-support.typescript",
+          "name": "JavaScript / TypeScript",
+          "detail": "Rich IntelliSense, syntax, and diagnostics for JS & TS."
+        }
+      ],
+      "mainFile": "main.js",
+      "namePrefix": "js",
+      "post": {
+        "run": {
+          "kind": "command",
+          "value": "node main.js"
+        }
+      },
+      "estimate": {
+        "sizeMB": 0.1,
+        "minutes": 1,
+        "needsNetwork": false
+      },
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vanilla-js/icon.png",
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "main.js",
+            "content": "// Welcome to your Vanilla JavaScript project!\n\nfunction greet(name) {\n  return `Hello, ${name}! Welcome to Mono Studio.`;\n}\n\nconst items = ['HTML', 'CSS', 'JavaScript'];\nconsole.log(greet('Developer'));\nconsole.log('Stack:', items.join(' • '));\n"
+          },
+          {
+            "path": "package.json",
+            "content": "{\n  \"name\": \"vanilla-js-starter\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node main.js\"\n  }\n}\n"
+          },
+          {
+            "path": "README.md",
+            "content": "# Vanilla JavaScript Starter\n\nRun this project in the terminal:\n\n```bash\nnode main.js\n```\n"
+          }
+        ]
+      }
+    },
+    {
       "id": "python",
       "category": "scripting",
       "order": 10,
