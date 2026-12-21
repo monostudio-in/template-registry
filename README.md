@@ -1,0 +1,1 @@
+## MonoStudio Remote Templates Registry

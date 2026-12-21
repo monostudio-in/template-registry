@@ -1,0 +1,98 @@
+{
+  "id": "vue-vite",
+  "category": "web",
+  "order": 13,
+  "title": {
+    "en": "Vue + Vite"
+  },
+  "description": {
+    "en": "Vue 3 single-file component starter powered by Vite."
+  },
+  "tags": [
+    "vue",
+    "vite",
+    "sfc",
+    "web",
+    "frontend"
+  ],
+  "runtimes": {
+    "recommended": "alpine",
+    "supported": [
+      "alpine",
+      "native"
+    ]
+  },
+  "runtimePackages": {
+    "alpine": [
+      "nodejs"
+    ],
+    "native": [
+      "nodejs"
+    ]
+  },
+  "extensions": [
+    {
+      "id": "language-support.vue",
+      "name": "Vue",
+      "detail": "Vue SFC language support powered by Volar."
+    },
+    {
+      "id": "language-support.typescript",
+      "name": "TS/JS",
+      "detail": "JavaScript & TypeScript IntelliSense."
+    }
+  ],
+  "vite": {
+    "supported": true,
+    "template": "vue",
+    "variants": [
+      "vue",
+      "vue-ts"
+    ]
+  },
+  "mainFile": "src/App.vue",
+  "namePrefix": "vue",
+  "post": {
+    "packages": {
+      "cmd": "npm install",
+      "requires": [
+        "nodejs"
+      ]
+    },
+    "run": {
+      "kind": "devserver",
+      "value": "npm run dev"
+    }
+  },
+  "estimate": {
+    "sizeMB": 40,
+    "minutes": 2,
+    "needsNetwork": true
+  },
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vue-vite/icon.svg",
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "index.html",
+        "content": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Vue + Vite Starter</title>\n  </head>\n  <body>\n    <div id=\"app\"></div>\n    <script type=\"module\" src=\"/src/main.js\"></script>\n  </body>\n</html>\n"
+      },
+      {
+        "path": "package.json",
+        "content": "{\n  \"name\": \"vue-vite-starter\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"vue\": \"^3.5.0\"\n  },\n  \"devDependencies\": {\n    \"@vitejs/plugin-vue\": \"^5.2.0\",\n    \"vite\": \"^6.0.0\"\n  }\n}\n"
+      },
+      {
+        "path": "src/App.vue",
+        "content": "<script setup>\nimport { ref } from 'vue';\nconst count = ref(0);\n</script>\n\n<template>\n  <main class=\"card\">\n    <h1>Vue + Vite</h1>\n    <p>Edit <code>src/App.vue</code> to customize your app.</p>\n    <button type=\"button\" @click=\"count++\">Count: {{ count }}</button>\n  </main>\n</template>\n\n<style scoped>\n.card {\n  max-width: 420px;\n  margin: 15vh auto;\n  padding: 28px;\n  border-radius: 16px;\n  background: #1e293b;\n  color: #f8fafc;\n  text-align: center;\n  font-family: system-ui, sans-serif;\n}\nbutton {\n  border: 0;\n  border-radius: 10px;\n  padding: 10px 18px;\n  font-weight: 600;\n  background: #41b883;\n  color: #0f172a;\n  cursor: pointer;\n}\n</style>\n"
+      },
+      {
+        "path": "src/main.js",
+        "content": "import { createApp } from 'vue';\nimport App from './App.vue';\n\ncreateApp(App).mount('#app');\n"
+      },
+      {
+        "path": "vite.config.js",
+        "content": "import { defineConfig } from 'vite';\nimport vue from '@vitejs/plugin-vue';\n\nexport default defineConfig({\n  plugins: [vue()],\n});\n"
+      }
+    ]
+  }
+}

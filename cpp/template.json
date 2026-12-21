@@ -1,0 +1,72 @@
+{
+  "id": "cpp",
+  "category": "programming",
+  "order": 15,
+  "title": {
+    "en": "C++"
+  },
+  "description": {
+    "en": "Modern C++17 console starter ready to compile with g++."
+  },
+  "tags": [
+    "cpp",
+    "c++",
+    "g++",
+    "console",
+    "programming"
+  ],
+  "runtimes": {
+    "recommended": "alpine",
+    "supported": [
+      "alpine",
+      "native"
+    ]
+  },
+  "runtimePackages": {
+    "alpine": [
+      "g++"
+    ],
+    "native": [
+      "clang"
+    ]
+  },
+  "extensions": [
+    {
+      "id": "language-support.cpp",
+      "name": "C/C++",
+      "detail": "Syntax, completions, and diagnostics for C/C++."
+    },
+    {
+      "id": "code-runner",
+      "name": "Code Runner",
+      "detail": "Compile and run C++ files in one tap."
+    }
+  ],
+  "mainFile": "main.cpp",
+  "namePrefix": "cpp",
+  "post": {
+    "run": {
+      "kind": "command",
+      "value": "g++ -std=c++17 main.cpp -o app && ./app"
+    }
+  },
+  "estimate": {
+    "sizeMB": 0.1,
+    "minutes": 1,
+    "needsNetwork": false
+  },
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/cpp/icon.svg",
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "README.md",
+        "content": "# C++ Starter\n\nCompile and run from the terminal:\n\n```bash\ng++ -std=c++17 main.cpp -o app && ./app\n```\n"
+      },
+      {
+        "path": "main.cpp",
+        "content": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::cout << \"Hello from C++ in Mono Studio!\" << std::endl;\n\n    std::vector<int> values = {1, 2, 3, 4, 5};\n    int sum = 0;\n    for (int v : values) {\n        sum += v;\n    }\n\n    std::cout << \"Sum: \" << sum << std::endl;\n    return 0;\n}\n"
+      }
+    ]
+  }
+}

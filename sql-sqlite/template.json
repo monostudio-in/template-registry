@@ -1,0 +1,71 @@
+{
+  "id": "sql-sqlite",
+  "category": "database",
+  "order": 16,
+  "title": {
+    "en": "SQL (SQLite)"
+  },
+  "description": {
+    "en": "Sample relational schema and queries ready for sqlite3."
+  },
+  "tags": [
+    "sql",
+    "sqlite",
+    "database",
+    "schema",
+    "query"
+  ],
+  "runtimes": {
+    "recommended": "alpine",
+    "supported": [
+      "alpine",
+      "native"
+    ]
+  },
+  "runtimePackages": {
+    "alpine": [
+      "sqlite"
+    ],
+    "native": [
+      "sqlite"
+    ]
+  },
+  "extensions": [
+    {
+      "id": "language-support.sql",
+      "name": "SQL",
+      "detail": "Schema-aware SQL completions, diagnostics, and formatting."
+    }
+  ],
+  "mainFile": "schema.sql",
+  "namePrefix": "sql",
+  "post": {
+    "run": {
+      "kind": "command",
+      "value": "sqlite3 app.db < schema.sql && sqlite3 -header -column app.db < queries.sql"
+    }
+  },
+  "estimate": {
+    "sizeMB": 0.1,
+    "minutes": 1,
+    "needsNetwork": false
+  },
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/sql-sqlite/icon.svg",
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "README.md",
+        "content": "# SQL (SQLite) Starter\n\nCreate a database and run the sample queries:\n\n```bash\nsqlite3 app.db < schema.sql\nsqlite3 -header -column app.db < queries.sql\n```\n"
+      },
+      {
+        "path": "queries.sql",
+        "content": "-- List all users with their note counts\nSELECT\n  u.id,\n  u.name,\n  COUNT(n.id) AS note_count\nFROM users u\nLEFT JOIN notes n ON n.user_id = u.id\nGROUP BY u.id, u.name\nORDER BY note_count DESC;\n"
+      },
+      {
+        "path": "schema.sql",
+        "content": "CREATE TABLE IF NOT EXISTS users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL,\n  email TEXT UNIQUE NOT NULL,\n  created_at TEXT DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE IF NOT EXISTS notes (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  user_id INTEGER NOT NULL,\n  title TEXT NOT NULL,\n  body TEXT,\n  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE\n);\n\nINSERT INTO users (name, email) VALUES\n  ('Alice', 'alice@example.com'),\n  ('Bob', 'bob@example.com');\n\nINSERT INTO notes (user_id, title, body) VALUES\n  (1, 'First Note', 'Hello from SQLite!');\n"
+      }
+    ]
+  }
+}

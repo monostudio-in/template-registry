@@ -1,0 +1,77 @@
+{
+  "id": "node-express",
+  "category": "web",
+  "order": 14,
+  "title": {
+    "en": "Node.js + Express"
+  },
+  "description": {
+    "en": "Lightweight REST API starter using Express 4 and ES modules."
+  },
+  "tags": [
+    "node",
+    "express",
+    "api",
+    "backend",
+    "server"
+  ],
+  "runtimes": {
+    "recommended": "alpine",
+    "supported": [
+      "alpine",
+      "native"
+    ]
+  },
+  "runtimePackages": {
+    "alpine": [
+      "nodejs"
+    ],
+    "native": [
+      "nodejs"
+    ]
+  },
+  "extensions": [
+    {
+      "id": "language-support.typescript",
+      "name": "TS/JS",
+      "detail": "JavaScript IntelliSense and debugging."
+    }
+  ],
+  "mainFile": "server.js",
+  "namePrefix": "express",
+  "post": {
+    "packages": {
+      "cmd": "npm install",
+      "requires": [
+        "nodejs"
+      ]
+    },
+    "run": {
+      "kind": "command",
+      "value": "npm start"
+    }
+  },
+  "estimate": {
+    "sizeMB": 6,
+    "minutes": 1,
+    "needsNetwork": true
+  },
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/node-express/icon.svg",
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "README.md",
+        "content": "# Node.js Express API Starter\n\n## Run\n\n```bash\nnpm install\nnpm start\n```\n\nOpen `http://localhost:3000` or `http://localhost:3000/api/health`.\n"
+      },
+      {
+        "path": "package.json",
+        "content": "{\n  \"name\": \"node-express-starter\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node server.js\",\n    \"dev\": \"node --watch server.js\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.21.0\"\n  }\n}\n"
+      },
+      {
+        "path": "server.js",
+        "content": "import express from 'express';\n\nconst app = express();\nconst PORT = Number(process.env.PORT) || 3000;\n\napp.use(express.json());\n\napp.get('/', (_req, res) => {\n  res.json({ ok: true, message: 'Express API is running!' });\n});\n\napp.get('/api/health', (_req, res) => {\n  res.json({ status: 'healthy', uptime: Math.round(process.uptime()) });\n});\n\napp.listen(PORT, () => {\n  console.log(`Server listening on http://localhost:${PORT}`);\n});\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "python",
+  "category": "scripting",
+  "order": 10,
+  "title": {
+    "en": "Python"
+  },
+  "description": {
+    "en": "Clean Python 3 starter script ready to run in terminal or Code Runner."
+  },
+  "tags": [
+    "python",
+    "py",
+    "script",
+    "automation"
+  ],
+  "runtimes": {
+    "recommended": "alpine",
+    "supported": [
+      "alpine",
+      "native"
+    ]
+  },
+  "runtimePackages": {
+    "alpine": [
+      "python3"
+    ],
+    "native": [
+      "python3"
+    ]
+  },
+  "extensions": [
+    {
+      "id": "ms-python.python",
+      "name": "Python Language",
+      "detail": "IntelliSense, linting, and Python display window."
+    },
+    {
+      "id": "code-runner",
+      "name": "Code Runner",
+      "detail": "Run Python scripts in one tap."
+    }
+  ],
+  "mainFile": "main.py",
+  "namePrefix": "python",
+  "post": {
+    "run": {
+      "kind": "command",
+      "value": "python3 main.py"
+    }
+  },
+  "estimate": {
+    "sizeMB": 0.1,
+    "minutes": 1,
+    "needsNetwork": false
+  },
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/python/icon.svg",
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "README.md",
+        "content": "# Python Starter\n\nRun the script from the terminal or Code Runner:\n\n```bash\npython3 main.py\n```\n"
+      },
+      {
+        "path": "main.py",
+        "content": "\"\"\"Starter Python script for Mono Studio.\"\"\"\n\n\ndef greet(name: str) -> str:\n    return f\"Hello, {name}! Welcome to Python in Mono Studio.\"\n\n\ndef main() -> None:\n    print(greet(\"Developer\"))\n    numbers = [1, 2, 3, 4, 5]\n    squares = [n * n for n in numbers]\n    print(\"Squares:\", squares)\n\n\nif __name__ == \"__main__\":\n    main()\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,577 @@
+{
+  "version": "1.0.0",
+  "templates": [
+    {
+      "id": "python",
+      "category": "scripting",
+      "order": 10,
+      "title": {
+        "en": "Python"
+      },
+      "description": {
+        "en": "Clean Python 3 starter script ready to run in terminal or Code Runner."
+      },
+      "tags": [
+        "python",
+        "py",
+        "script",
+        "automation"
+      ],
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "python3"
+        ],
+        "native": [
+          "python3"
+        ]
+      },
+      "extensions": [
+        {
+          "id": "ms-python.python",
+          "name": "Python Language",
+          "detail": "IntelliSense, linting, and Python display window."
+        },
+        {
+          "id": "code-runner",
+          "name": "Code Runner",
+          "detail": "Run Python scripts in one tap."
+        }
+      ],
+      "mainFile": "main.py",
+      "namePrefix": "python",
+      "post": {
+        "run": {
+          "kind": "command",
+          "value": "python3 main.py"
+        }
+      },
+      "estimate": {
+        "sizeMB": 0.1,
+        "minutes": 1,
+        "needsNetwork": false
+      },
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/python/icon.svg",
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "README.md",
+            "content": "# Python Starter\n\nRun the script from the terminal or Code Runner:\n\n```bash\npython3 main.py\n```\n"
+          },
+          {
+            "path": "main.py",
+            "content": "\"\"\"Starter Python script for Mono Studio.\"\"\"\n\n\ndef greet(name: str) -> str:\n    return f\"Hello, {name}! Welcome to Python in Mono Studio.\"\n\n\ndef main() -> None:\n    print(greet(\"Developer\"))\n    numbers = [1, 2, 3, 4, 5]\n    squares = [n * n for n in numbers]\n    print(\"Squares:\", squares)\n\n\nif __name__ == \"__main__\":\n    main()\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "typescript",
+      "category": "programming",
+      "order": 11,
+      "title": {
+        "en": "TypeScript"
+      },
+      "description": {
+        "en": "Minimal TypeScript starter with strict tsconfig and sample script."
+      },
+      "tags": [
+        "typescript",
+        "ts",
+        "node",
+        "strict"
+      ],
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "nodejs"
+        ],
+        "native": [
+          "nodejs"
+        ]
+      },
+      "extensions": [
+        {
+          "id": "language-support.typescript",
+          "name": "TS/JS",
+          "detail": "IntelliSense, diagnostics, and debugging for TypeScript."
+        },
+        {
+          "id": "code-runner",
+          "name": "Code Runner",
+          "detail": "Run scripts quickly from the toolbar."
+        }
+      ],
+      "mainFile": "src/index.ts",
+      "namePrefix": "ts",
+      "post": {
+        "packages": {
+          "cmd": "npm install",
+          "requires": [
+            "nodejs"
+          ]
+        },
+        "run": {
+          "kind": "command",
+          "value": "npm run build && npm start"
+        }
+      },
+      "estimate": {
+        "sizeMB": 8,
+        "minutes": 1,
+        "needsNetwork": true
+      },
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/typescript/icon.svg",
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "package.json",
+            "content": "{\n  \"name\": \"typescript-starter\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"build\": \"tsc\",\n    \"start\": \"node dist/index.js\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.6.0\"\n  }\n}\n"
+          },
+          {
+            "path": "src/index.ts",
+            "content": "interface Task {\n  id: number;\n  title: string;\n  done: boolean;\n}\n\nconst tasks: Task[] = [\n  { id: 1, title: 'Set up TypeScript project', done: true },\n  { id: 2, title: 'Build something great', done: false },\n];\n\nfor (const task of tasks) {\n  const status = task.done ? '[x]' : '[ ]';\n  console.log(`${status} #${task.id} ${task.title}`);\n}\n"
+          },
+          {
+            "path": "tsconfig.json",
+            "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"bundler\",\n    \"strict\": true,\n    \"skipLibCheck\": true,\n    \"outDir\": \"dist\"\n  },\n  \"include\": [\"src\"]\n}\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "react-vite",
+      "category": "web",
+      "order": 12,
+      "title": {
+        "en": "React + Vite"
+      },
+      "description": {
+        "en": "Fast React 19 + TypeScript web starter powered by Vite."
+      },
+      "tags": [
+        "react",
+        "vite",
+        "tsx",
+        "web",
+        "frontend"
+      ],
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "nodejs"
+        ],
+        "native": [
+          "nodejs"
+        ]
+      },
+      "extensions": [
+        {
+          "id": "mscode.react",
+          "name": "React",
+          "detail": "JSX/TSX snippets, component generators, and Vite controls."
+        },
+        {
+          "id": "language-support.typescript",
+          "name": "TS/JS",
+          "detail": "TypeScript IntelliSense and diagnostics."
+        }
+      ],
+      "vite": {
+        "supported": true,
+        "template": "react",
+        "variants": [
+          "react",
+          "react-ts"
+        ]
+      },
+      "mainFile": "src/App.tsx",
+      "namePrefix": "react",
+      "post": {
+        "packages": {
+          "cmd": "npm install",
+          "requires": [
+            "nodejs"
+          ]
+        },
+        "run": {
+          "kind": "devserver",
+          "value": "npm run dev"
+        }
+      },
+      "estimate": {
+        "sizeMB": 45,
+        "minutes": 2,
+        "needsNetwork": true
+      },
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/react-vite/icon.svg",
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "index.html",
+            "content": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>React + Vite Starter</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          },
+          {
+            "path": "package.json",
+            "content": "{\n  \"name\": \"react-vite-starter\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\",\n    \"react-dom\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"^19.0.0\",\n    \"@types/react-dom\": \"^19.0.0\",\n    \"@vitejs/plugin-react\": \"^4.3.4\",\n    \"typescript\": \"^5.6.0\",\n    \"vite\": \"^6.0.0\"\n  }\n}\n"
+          },
+          {
+            "path": "src/App.tsx",
+            "content": "import { useState } from 'react';\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n\n  return (\n    <main className=\"card\">\n      <h1>React + Vite</h1>\n      <p>Edit <code>src/App.tsx</code> and save to see instant updates.</p>\n      <button type=\"button\" onClick={() => setCount((c) => c + 1)}>\n        Count: {count}\n      </button>\n    </main>\n  );\n}\n"
+          },
+          {
+            "path": "src/main.tsx",
+            "content": "import React from 'react';\nimport { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './styles.css';\n\ncreateRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>,\n);\n"
+          },
+          {
+            "path": "src/styles.css",
+            "content": "* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n  background: #0f172a;\n  color: #f8fafc;\n  font-family: system-ui, -apple-system, sans-serif;\n}\n.card {\n  width: min(92vw, 420px);\n  padding: 28px;\n  border-radius: 16px;\n  border: 1px solid rgba(255, 255, 255, 0.14);\n  background: #1e293b;\n  text-align: center;\n}\nbutton {\n  border: 0;\n  border-radius: 10px;\n  padding: 10px 18px;\n  font-weight: 600;\n  background: #61dafb;\n  color: #0f172a;\n  cursor: pointer;\n}\n"
+          },
+          {
+            "path": "vite.config.ts",
+            "content": "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\n\nexport default defineConfig({\n  plugins: [react()],\n});\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vue-vite",
+      "category": "web",
+      "order": 13,
+      "title": {
+        "en": "Vue + Vite"
+      },
+      "description": {
+        "en": "Vue 3 single-file component starter powered by Vite."
+      },
+      "tags": [
+        "vue",
+        "vite",
+        "sfc",
+        "web",
+        "frontend"
+      ],
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "nodejs"
+        ],
+        "native": [
+          "nodejs"
+        ]
+      },
+      "extensions": [
+        {
+          "id": "language-support.vue",
+          "name": "Vue",
+          "detail": "Vue SFC language support powered by Volar."
+        },
+        {
+          "id": "language-support.typescript",
+          "name": "TS/JS",
+          "detail": "JavaScript & TypeScript IntelliSense."
+        }
+      ],
+      "vite": {
+        "supported": true,
+        "template": "vue",
+        "variants": [
+          "vue",
+          "vue-ts"
+        ]
+      },
+      "mainFile": "src/App.vue",
+      "namePrefix": "vue",
+      "post": {
+        "packages": {
+          "cmd": "npm install",
+          "requires": [
+            "nodejs"
+          ]
+        },
+        "run": {
+          "kind": "devserver",
+          "value": "npm run dev"
+        }
+      },
+      "estimate": {
+        "sizeMB": 40,
+        "minutes": 2,
+        "needsNetwork": true
+      },
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vue-vite/icon.svg",
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "index.html",
+            "content": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Vue + Vite Starter</title>\n  </head>\n  <body>\n    <div id=\"app\"></div>\n    <script type=\"module\" src=\"/src/main.js\"></script>\n  </body>\n</html>\n"
+          },
+          {
+            "path": "package.json",
+            "content": "{\n  \"name\": \"vue-vite-starter\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"vue\": \"^3.5.0\"\n  },\n  \"devDependencies\": {\n    \"@vitejs/plugin-vue\": \"^5.2.0\",\n    \"vite\": \"^6.0.0\"\n  }\n}\n"
+          },
+          {
+            "path": "src/App.vue",
+            "content": "<script setup>\nimport { ref } from 'vue';\nconst count = ref(0);\n</script>\n\n<template>\n  <main class=\"card\">\n    <h1>Vue + Vite</h1>\n    <p>Edit <code>src/App.vue</code> to customize your app.</p>\n    <button type=\"button\" @click=\"count++\">Count: {{ count }}</button>\n  </main>\n</template>\n\n<style scoped>\n.card {\n  max-width: 420px;\n  margin: 15vh auto;\n  padding: 28px;\n  border-radius: 16px;\n  background: #1e293b;\n  color: #f8fafc;\n  text-align: center;\n  font-family: system-ui, sans-serif;\n}\nbutton {\n  border: 0;\n  border-radius: 10px;\n  padding: 10px 18px;\n  font-weight: 600;\n  background: #41b883;\n  color: #0f172a;\n  cursor: pointer;\n}\n</style>\n"
+          },
+          {
+            "path": "src/main.js",
+            "content": "import { createApp } from 'vue';\nimport App from './App.vue';\n\ncreateApp(App).mount('#app');\n"
+          },
+          {
+            "path": "vite.config.js",
+            "content": "import { defineConfig } from 'vite';\nimport vue from '@vitejs/plugin-vue';\n\nexport default defineConfig({\n  plugins: [vue()],\n});\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "node-express",
+      "category": "web",
+      "order": 14,
+      "title": {
+        "en": "Node.js + Express"
+      },
+      "description": {
+        "en": "Lightweight REST API starter using Express 4 and ES modules."
+      },
+      "tags": [
+        "node",
+        "express",
+        "api",
+        "backend",
+        "server"
+      ],
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "nodejs"
+        ],
+        "native": [
+          "nodejs"
+        ]
+      },
+      "extensions": [
+        {
+          "id": "language-support.typescript",
+          "name": "TS/JS",
+          "detail": "JavaScript IntelliSense and debugging."
+        }
+      ],
+      "mainFile": "server.js",
+      "namePrefix": "express",
+      "post": {
+        "packages": {
+          "cmd": "npm install",
+          "requires": [
+            "nodejs"
+          ]
+        },
+        "run": {
+          "kind": "command",
+          "value": "npm start"
+        }
+      },
+      "estimate": {
+        "sizeMB": 6,
+        "minutes": 1,
+        "needsNetwork": true
+      },
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/node-express/icon.svg",
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "README.md",
+            "content": "# Node.js Express API Starter\n\n## Run\n\n```bash\nnpm install\nnpm start\n```\n\nOpen `http://localhost:3000` or `http://localhost:3000/api/health`.\n"
+          },
+          {
+            "path": "package.json",
+            "content": "{\n  \"name\": \"node-express-starter\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node server.js\",\n    \"dev\": \"node --watch server.js\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.21.0\"\n  }\n}\n"
+          },
+          {
+            "path": "server.js",
+            "content": "import express from 'express';\n\nconst app = express();\nconst PORT = Number(process.env.PORT) || 3000;\n\napp.use(express.json());\n\napp.get('/', (_req, res) => {\n  res.json({ ok: true, message: 'Express API is running!' });\n});\n\napp.get('/api/health', (_req, res) => {\n  res.json({ status: 'healthy', uptime: Math.round(process.uptime()) });\n});\n\napp.listen(PORT, () => {\n  console.log(`Server listening on http://localhost:${PORT}`);\n});\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cpp",
+      "category": "programming",
+      "order": 15,
+      "title": {
+        "en": "C++"
+      },
+      "description": {
+        "en": "Modern C++17 console starter ready to compile with g++."
+      },
+      "tags": [
+        "cpp",
+        "c++",
+        "g++",
+        "console",
+        "programming"
+      ],
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "g++"
+        ],
+        "native": [
+          "clang"
+        ]
+      },
+      "extensions": [
+        {
+          "id": "language-support.cpp",
+          "name": "C/C++",
+          "detail": "Syntax, completions, and diagnostics for C/C++."
+        },
+        {
+          "id": "code-runner",
+          "name": "Code Runner",
+          "detail": "Compile and run C++ files in one tap."
+        }
+      ],
+      "mainFile": "main.cpp",
+      "namePrefix": "cpp",
+      "post": {
+        "run": {
+          "kind": "command",
+          "value": "g++ -std=c++17 main.cpp -o app && ./app"
+        }
+      },
+      "estimate": {
+        "sizeMB": 0.1,
+        "minutes": 1,
+        "needsNetwork": false
+      },
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/cpp/icon.svg",
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "README.md",
+            "content": "# C++ Starter\n\nCompile and run from the terminal:\n\n```bash\ng++ -std=c++17 main.cpp -o app && ./app\n```\n"
+          },
+          {
+            "path": "main.cpp",
+            "content": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::cout << \"Hello from C++ in Mono Studio!\" << std::endl;\n\n    std::vector<int> values = {1, 2, 3, 4, 5};\n    int sum = 0;\n    for (int v : values) {\n        sum += v;\n    }\n\n    std::cout << \"Sum: \" << sum << std::endl;\n    return 0;\n}\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sql-sqlite",
+      "category": "database",
+      "order": 16,
+      "title": {
+        "en": "SQL (SQLite)"
+      },
+      "description": {
+        "en": "Sample relational schema and queries ready for sqlite3."
+      },
+      "tags": [
+        "sql",
+        "sqlite",
+        "database",
+        "schema",
+        "query"
+      ],
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "sqlite"
+        ],
+        "native": [
+          "sqlite"
+        ]
+      },
+      "extensions": [
+        {
+          "id": "language-support.sql",
+          "name": "SQL",
+          "detail": "Schema-aware SQL completions, diagnostics, and formatting."
+        }
+      ],
+      "mainFile": "schema.sql",
+      "namePrefix": "sql",
+      "post": {
+        "run": {
+          "kind": "command",
+          "value": "sqlite3 app.db < schema.sql && sqlite3 -header -column app.db < queries.sql"
+        }
+      },
+      "estimate": {
+        "sizeMB": 0.1,
+        "minutes": 1,
+        "needsNetwork": false
+      },
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/sql-sqlite/icon.svg",
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "README.md",
+            "content": "# SQL (SQLite) Starter\n\nCreate a database and run the sample queries:\n\n```bash\nsqlite3 app.db < schema.sql\nsqlite3 -header -column app.db < queries.sql\n```\n"
+          },
+          {
+            "path": "queries.sql",
+            "content": "-- List all users with their note counts\nSELECT\n  u.id,\n  u.name,\n  COUNT(n.id) AS note_count\nFROM users u\nLEFT JOIN notes n ON n.user_id = u.id\nGROUP BY u.id, u.name\nORDER BY note_count DESC;\n"
+          },
+          {
+            "path": "schema.sql",
+            "content": "CREATE TABLE IF NOT EXISTS users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL,\n  email TEXT UNIQUE NOT NULL,\n  created_at TEXT DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE IF NOT EXISTS notes (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  user_id INTEGER NOT NULL,\n  title TEXT NOT NULL,\n  body TEXT,\n  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE\n);\n\nINSERT INTO users (name, email) VALUES\n  ('Alice', 'alice@example.com'),\n  ('Bob', 'bob@example.com');\n\nINSERT INTO notes (user_id, title, body) VALUES\n  (1, 'First Note', 'Hello from SQLite!');\n"
+          }
+        ]
+      }
+    }
+  ]
+}

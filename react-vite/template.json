@@ -1,0 +1,102 @@
+{
+  "id": "react-vite",
+  "category": "web",
+  "order": 12,
+  "title": {
+    "en": "React + Vite"
+  },
+  "description": {
+    "en": "Fast React 19 + TypeScript web starter powered by Vite."
+  },
+  "tags": [
+    "react",
+    "vite",
+    "tsx",
+    "web",
+    "frontend"
+  ],
+  "runtimes": {
+    "recommended": "alpine",
+    "supported": [
+      "alpine",
+      "native"
+    ]
+  },
+  "runtimePackages": {
+    "alpine": [
+      "nodejs"
+    ],
+    "native": [
+      "nodejs"
+    ]
+  },
+  "extensions": [
+    {
+      "id": "mscode.react",
+      "name": "React",
+      "detail": "JSX/TSX snippets, component generators, and Vite controls."
+    },
+    {
+      "id": "language-support.typescript",
+      "name": "TS/JS",
+      "detail": "TypeScript IntelliSense and diagnostics."
+    }
+  ],
+  "vite": {
+    "supported": true,
+    "template": "react",
+    "variants": [
+      "react",
+      "react-ts"
+    ]
+  },
+  "mainFile": "src/App.tsx",
+  "namePrefix": "react",
+  "post": {
+    "packages": {
+      "cmd": "npm install",
+      "requires": [
+        "nodejs"
+      ]
+    },
+    "run": {
+      "kind": "devserver",
+      "value": "npm run dev"
+    }
+  },
+  "estimate": {
+    "sizeMB": 45,
+    "minutes": 2,
+    "needsNetwork": true
+  },
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/react-vite/icon.svg",
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "index.html",
+        "content": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>React + Vite Starter</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+      },
+      {
+        "path": "package.json",
+        "content": "{\n  \"name\": \"react-vite-starter\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\",\n    \"react-dom\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"^19.0.0\",\n    \"@types/react-dom\": \"^19.0.0\",\n    \"@vitejs/plugin-react\": \"^4.3.4\",\n    \"typescript\": \"^5.6.0\",\n    \"vite\": \"^6.0.0\"\n  }\n}\n"
+      },
+      {
+        "path": "src/App.tsx",
+        "content": "import { useState } from 'react';\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n\n  return (\n    <main className=\"card\">\n      <h1>React + Vite</h1>\n      <p>Edit <code>src/App.tsx</code> and save to see instant updates.</p>\n      <button type=\"button\" onClick={() => setCount((c) => c + 1)}>\n        Count: {count}\n      </button>\n    </main>\n  );\n}\n"
+      },
+      {
+        "path": "src/main.tsx",
+        "content": "import React from 'react';\nimport { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './styles.css';\n\ncreateRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>,\n);\n"
+      },
+      {
+        "path": "src/styles.css",
+        "content": "* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n  background: #0f172a;\n  color: #f8fafc;\n  font-family: system-ui, -apple-system, sans-serif;\n}\n.card {\n  width: min(92vw, 420px);\n  padding: 28px;\n  border-radius: 16px;\n  border: 1px solid rgba(255, 255, 255, 0.14);\n  background: #1e293b;\n  text-align: center;\n}\nbutton {\n  border: 0;\n  border-radius: 10px;\n  padding: 10px 18px;\n  font-weight: 600;\n  background: #61dafb;\n  color: #0f172a;\n  cursor: pointer;\n}\n"
+      },
+      {
+        "path": "vite.config.ts",
+        "content": "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\n\nexport default defineConfig({\n  plugins: [react()],\n});\n"
+      }
+    ]
+  }
+}
