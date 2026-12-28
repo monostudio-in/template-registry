@@ -1,7 +1,7 @@
 {
   "id": "node-express",
   "category": "web",
-  "order": 14,
+  "order": 15,
   "title": {
     "en": "Node.js + Express"
   },
@@ -32,9 +32,22 @@
   },
   "extensions": [
     {
+      "publisher": "sou6900",
       "id": "language-support.typescript",
-      "name": "TS/JS",
-      "detail": "JavaScript IntelliSense and debugging."
+      "name": "TypeScript Language Support",
+      "detail": "Syntax highlighting, types, and completion for TypeScript."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "language-support.json",
+      "name": "JSON Language Support",
+      "detail": "Syntax validation and completion for JSON."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-formatter.prettier",
+      "name": "Prettier Code Formatter",
+      "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
     }
   ],
   "mainFile": "server.js",
@@ -56,7 +69,7 @@
     "minutes": 1,
     "needsNetwork": true
   },
-  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/node-express/icon.svg",
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/node-express/icon.png",
   "files": {
     "source": "bundled",
     "bundledFiles": [

@@ -1,7 +1,7 @@
 {
   "id": "html",
   "category": "web",
-  "order": 1,
+  "order": 2,
   "title": {
     "en": "HTML / CSS / JS"
   },
@@ -31,14 +31,20 @@
     {
       "publisher": "sou6900",
       "id": "language-support.html",
-      "name": "HTML Support",
+      "name": "HTML Language Support",
       "detail": "Syntax highlighting, snippets, and tag completion for HTML."
     },
     {
       "publisher": "sou6900",
       "id": "liveserver",
       "name": "Live Server",
-      "detail": "Instant local preview with live reload in Mono Browser."
+      "detail": "Local dev server with live reload for web apps."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-formatter.prettier",
+      "name": "Prettier Code Formatter",
+      "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
     }
   ],
   "mainFile": "index.html",
@@ -54,7 +60,7 @@
     "minutes": 1,
     "needsNetwork": false
   },
-  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/html/icon.svg",
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/html/icon.png",
   "files": {
     "source": "bundled",
     "bundledFiles": [

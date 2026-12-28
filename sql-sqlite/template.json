@@ -1,7 +1,7 @@
 {
   "id": "sql-sqlite",
   "category": "database",
-  "order": 16,
+  "order": 17,
   "title": {
     "en": "SQL (SQLite)"
   },
@@ -32,9 +32,10 @@
   },
   "extensions": [
     {
+      "publisher": "sou6900",
       "id": "language-support.sql",
-      "name": "SQL",
-      "detail": "Schema-aware SQL completions, diagnostics, and formatting."
+      "name": "SQL Language Support",
+      "detail": "Syntax highlighting and queries support for SQL."
     }
   ],
   "mainFile": "schema.sql",
@@ -50,7 +51,7 @@
     "minutes": 1,
     "needsNetwork": false
   },
-  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/sql-sqlite/icon.svg",
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/sql-sqlite/icon.png",
   "files": {
     "source": "bundled",
     "bundledFiles": [

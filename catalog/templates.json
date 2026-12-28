@@ -19,7 +19,12 @@
         "file",
         "txt"
       ],
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/blank-file/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/blank-file/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f6f8fa 58%, #e3e8ee 100%)"
+      },
       "runtimes": {
         "recommended": "alpine",
         "supported": [
@@ -61,7 +66,12 @@
         "theme",
         "lsp"
       ],
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/mono-extension/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/mono-extension/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f4f5ff 56%, #d8dcfa 100%)"
+      },
       "runtimes": {
         "recommended": "alpine",
         "supported": [
@@ -117,7 +127,8 @@
               },
               "description": {
                 "en": "Starter extension with a command and configuration contribution."
-              }
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --basic --yes --here"
             },
             {
               "value": "sidebar",
@@ -126,16 +137,18 @@
               },
               "description": {
                 "en": "Custom sidebar view rendered with React and @mscode/ui."
-              }
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --sidebar --yes --here"
             },
             {
-              "value": "menu-option",
+              "value": "menu",
               "label": {
                 "en": "Menu Option Extension"
               },
               "description": {
                 "en": "Adds static and dynamic menu actions to the editor title bar."
-              }
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --menu --yes --here"
             },
             {
               "value": "formatter",
@@ -144,7 +157,8 @@
               },
               "description": {
                 "en": "Document & range formatting provider with status bar indicator."
-              }
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --formatter --yes --here"
             },
             {
               "value": "lsp",
@@ -153,7 +167,8 @@
               },
               "description": {
                 "en": "Connects a Language Server via mscode.lsp."
-              }
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --lsp --yes --here"
             },
             {
               "value": "color-theme",
@@ -162,16 +177,18 @@
               },
               "description": {
                 "en": "Dark and light color themes for Mono Studio."
-              }
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --color-theme --yes --here"
             },
             {
-              "value": "icon-theme",
+              "value": "file-icon-theme",
               "label": {
                 "en": "File Icon Theme Extension"
               },
               "description": {
                 "en": "Custom file and folder icons for the explorer."
-              }
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --file-icon-theme --yes --here"
             },
             {
               "value": "product-icon-theme",
@@ -180,7 +197,8 @@
               },
               "description": {
                 "en": "Custom UI product icons (activity bar, commands, badges)."
-              }
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --product-icon-theme --yes --here"
             },
             {
               "value": "snippets",
@@ -189,27 +207,99 @@
               },
               "description": {
                 "en": "Reusable code snippets for one or more languages."
-              }
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --snippets --yes --here"
             },
             {
-              "value": "localization",
+              "value": "lang-pack",
               "label": {
                 "en": "Localization / Language Pack Extension"
               },
               "description": {
                 "en": "Translates Mono Studio UI strings and includes l10n bundles."
-              }
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --lang-pack --yes --here"
+            },
+            {
+              "value": "modal",
+              "label": {
+                "en": "Modal UI Extension (React Dialog)"
+              },
+              "description": {
+                "en": "Sidebar trigger opening a settings Modal with Collapsible sections & InputBox."
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --modal --yes --here"
+            },
+            {
+              "value": "status-bar",
+              "label": {
+                "en": "Status Bar & Quick Pick Extension"
+              },
+              "description": {
+                "en": "Interactive bottom status bar item with Quick Pick menu & input prompt."
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --status-bar --yes --here"
+            },
+            {
+              "value": "custom-tab",
+              "label": {
+                "en": "Custom Tab Extension (React Panel)"
+              },
+              "description": {
+                "en": "Registers and opens a custom React editor tab with RichText & controls."
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --custom-tab --yes --here"
+            },
+            {
+              "value": "tasks",
+              "label": {
+                "en": "Tasks & Terminal Runner Extension"
+              },
+              "description": {
+                "en": "Runs shell commands on Android native or Alpine proot with live Output logs."
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --tasks --yes --here"
+            },
+            {
+              "value": "browser",
+              "label": {
+                "en": "Browser Preview Extension"
+              },
+              "description": {
+                "en": "Opens preview URLs inside Mono Browser and registers a home shortcut."
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --browser --yes --here"
+            },
+            {
+              "value": "secrets",
+              "label": {
+                "en": "Secrets & Settings Extension"
+              },
+              "description": {
+                "en": "Stores API tokens via mscode.secrets alongside workspace configuration."
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --secrets --yes --here"
+            },
+            {
+              "value": "mix",
+              "label": {
+                "en": "Advanced Mix API Extension (Modular Showcase)"
+              },
+              "description": {
+                "en": "Modular example mixing Sidebar, Modal, Custom Tab, Status Bar, Secrets & Output."
+              },
+              "scaffoldCommand": "npx -y @monostudio/msce --mix --yes --here"
             }
           ]
         }
       ],
-      "scaffoldCommand": "npx -y @monostudio/msce",
+      "scaffoldCommand": "npx -y @monostudio/msce --{{choice:template}} --yes --here",
       "files": {
         "source": "bundled",
         "bundledFiles": [
           {
             "path": "README.md",
-            "content": "# {{projectName}}\n\nSelected template: `{{choice:template}}`\n\n```bash\nnpx -y @monostudio/msce\n```\n"
+            "content": "# {{projectName}}\n\nSelected template: `{{choice:template}}`\n\n```bash\nnpx -y @monostudio/msce --{{choice:template}} --yes --here\n```\n"
           }
         ]
       },
@@ -218,7 +308,7 @@
       "post": {
         "run": {
           "kind": "command",
-          "value": "npx -y @monostudio/msce"
+          "value": "npx -y @monostudio/msce --{{choice:template}} --yes --here"
         }
       },
       "estimate": {
@@ -289,7 +379,12 @@
         "minutes": 1,
         "needsNetwork": false
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/html/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/html/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #fff5f0 56%, #fbd8c6 100%)"
+      },
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -329,7 +424,12 @@
         "android",
         "router"
       ],
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/expo-web/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/expo-web/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f2f8fe 56%, #cfe5fa 100%)"
+      },
       "runtimes": {
         "recommended": "alpine",
         "supported": [
@@ -522,7 +622,12 @@
         "minutes": 1,
         "needsNetwork": false
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vanilla-js/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vanilla-js/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #fffdf0 56%, #fbf0be 100%)"
+      },
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -599,7 +704,12 @@
         "minutes": 1,
         "needsNetwork": false
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/python/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/python/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f4f8fc 56%, #dceafb 100%)"
+      },
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -684,7 +794,12 @@
         "minutes": 1,
         "needsNetwork": true
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/typescript/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/typescript/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f2f7fe 56%, #d0e4fb 100%)"
+      },
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -782,7 +897,12 @@
         "minutes": 2,
         "needsNetwork": true
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/react-vite/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/react-vite/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f1fbff 56%, #cdeefb 100%)"
+      },
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -892,7 +1012,12 @@
         "minutes": 2,
         "needsNetwork": true
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vue-vite/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vue-vite/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f2fcf7 56%, #ccefe0 100%)"
+      },
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -990,7 +1115,12 @@
         "minutes": 1,
         "needsNetwork": true
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/node-express/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/node-express/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f4fbf3 56%, #d4efd1 100%)"
+      },
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -1068,7 +1198,12 @@
         "minutes": 1,
         "needsNetwork": false
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/cpp/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/cpp/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f2f7fd 58%, #d4e4f8 100%)"
+      },
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -1136,7 +1271,12 @@
         "minutes": 1,
         "needsNetwork": false
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/sql-sqlite/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/sql-sqlite/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f2f9fd 56%, #cfe8f6 100%)"
+      },
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -1171,7 +1311,12 @@
         "systems",
         "programming"
       ],
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/rust/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/rust/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #fff7f2 56%, #fbdcc9 100%)"
+      },
       "runtimes": {
         "recommended": "native",
         "supported": [
@@ -1245,7 +1390,12 @@
         "oop",
         "programming"
       ],
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/java/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/java/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #fff6f5 58%, #f8d2ce 100%)"
+      },
       "runtimes": {
         "recommended": "native",
         "supported": [
@@ -1315,7 +1465,12 @@
         "android",
         "mobile"
       ],
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/kotlin/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/kotlin/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f7f3ff 56%, #e4d8fc 100%)"
+      },
       "runtimes": {
         "recommended": "native",
         "supported": [
@@ -1382,7 +1537,12 @@
         "mobile",
         "app"
       ],
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/dart/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/dart/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f0faff 56%, #cceefb 100%)"
+      },
       "runtimes": {
         "recommended": "native",
         "supported": [
@@ -1451,7 +1611,12 @@
         "web",
         "backend"
       ],
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/php-lamp/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/php-lamp/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f5f5fc 56%, #dadcf5 100%)"
+      },
       "runtimes": {
         "recommended": "alpine",
         "supported": [
@@ -1527,7 +1692,12 @@
         "script",
         "cli"
       ],
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/bash-script/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/bash-script/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #f8fafc 0%, #eef2f6 58%, #dbe3ec 100%)"
+      },
       "runtimes": {
         "recommended": "alpine",
         "supported": [
@@ -1595,7 +1765,12 @@
         "readme",
         "writing"
       ],
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/markdown-docs/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/markdown-docs/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f4f6fa 58%, #dce3ee 100%)"
+      },
       "runtimes": {
         "recommended": "alpine",
         "supported": [
@@ -1650,7 +1825,12 @@
         "data",
         "schema"
       ],
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/json-config/icon.png",
+      "thumbnail": {
+        "urls": [
+          "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/json-config/icon.png"
+        ],
+        "background": "linear-gradient(180deg, #ffffff 0%, #f8fafc 58%, #e2e8f0 100%)"
+      },
       "runtimes": {
         "recommended": "alpine",
         "supported": [

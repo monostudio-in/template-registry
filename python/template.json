@@ -1,7 +1,7 @@
 {
   "id": "python",
   "category": "scripting",
-  "order": 10,
+  "order": 11,
   "title": {
     "en": "Python"
   },
@@ -31,14 +31,16 @@
   },
   "extensions": [
     {
-      "id": "ms-python.python",
-      "name": "Python Language",
-      "detail": "IntelliSense, linting, and Python display window."
+      "publisher": "sou6900",
+      "id": "language-support.python",
+      "name": "Python Language Support",
+      "detail": "Syntax highlighting and editing support for Python."
     },
     {
+      "publisher": "sou6900",
       "id": "code-runner",
       "name": "Code Runner",
-      "detail": "Run Python scripts in one tap."
+      "detail": "Run scripts and programs directly from the editor."
     }
   ],
   "mainFile": "main.py",
@@ -54,7 +56,7 @@
     "minutes": 1,
     "needsNetwork": false
   },
-  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/python/icon.svg",
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/python/icon.png",
   "files": {
     "source": "bundled",
     "bundledFiles": [

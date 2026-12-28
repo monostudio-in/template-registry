@@ -1,7 +1,7 @@
 {
   "id": "typescript",
   "category": "programming",
-  "order": 11,
+  "order": 12,
   "title": {
     "en": "TypeScript"
   },
@@ -31,14 +31,22 @@
   },
   "extensions": [
     {
+      "publisher": "sou6900",
       "id": "language-support.typescript",
-      "name": "TS/JS",
-      "detail": "IntelliSense, diagnostics, and debugging for TypeScript."
+      "name": "TypeScript Language Support",
+      "detail": "Syntax highlighting, types, and completion for TypeScript."
     },
     {
+      "publisher": "sou6900",
       "id": "code-runner",
       "name": "Code Runner",
-      "detail": "Run scripts quickly from the toolbar."
+      "detail": "Run scripts and programs directly from the editor."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-formatter.prettier",
+      "name": "Prettier Code Formatter",
+      "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
     }
   ],
   "mainFile": "src/index.ts",
@@ -60,7 +68,7 @@
     "minutes": 1,
     "needsNetwork": true
   },
-  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/typescript/icon.svg",
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/typescript/icon.png",
   "files": {
     "source": "bundled",
     "bundledFiles": [

@@ -1,7 +1,7 @@
 {
   "id": "cpp",
   "category": "programming",
-  "order": 15,
+  "order": 16,
   "title": {
     "en": "C++"
   },
@@ -32,14 +32,16 @@
   },
   "extensions": [
     {
+      "publisher": "sou6900",
       "id": "language-support.cpp",
-      "name": "C/C++",
-      "detail": "Syntax, completions, and diagnostics for C/C++."
+      "name": "C++ Language Support",
+      "detail": "Syntax highlighting and editing support for C/C++."
     },
     {
+      "publisher": "sou6900",
       "id": "code-runner",
       "name": "Code Runner",
-      "detail": "Compile and run C++ files in one tap."
+      "detail": "Run scripts and programs directly from the editor."
     }
   ],
   "mainFile": "main.cpp",
@@ -55,7 +57,7 @@
     "minutes": 1,
     "needsNetwork": false
   },
-  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/cpp/icon.svg",
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/cpp/icon.png",
   "files": {
     "source": "bundled",
     "bundledFiles": [

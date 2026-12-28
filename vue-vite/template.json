@@ -1,7 +1,7 @@
 {
   "id": "vue-vite",
   "category": "web",
-  "order": 13,
+  "order": 14,
   "title": {
     "en": "Vue + Vite"
   },
@@ -32,14 +32,22 @@
   },
   "extensions": [
     {
+      "publisher": "sou6900",
       "id": "language-support.vue",
-      "name": "Vue",
-      "detail": "Vue SFC language support powered by Volar."
+      "name": "Vue Language Support",
+      "detail": "Syntax highlighting and editing support for Vue SFCs."
     },
     {
+      "publisher": "sou6900",
       "id": "language-support.typescript",
-      "name": "TS/JS",
-      "detail": "JavaScript & TypeScript IntelliSense."
+      "name": "TypeScript Language Support",
+      "detail": "Syntax highlighting, types, and completion for TypeScript."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-formatter.prettier",
+      "name": "Prettier Code Formatter",
+      "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
     }
   ],
   "vite": {
@@ -69,7 +77,7 @@
     "minutes": 2,
     "needsNetwork": true
   },
-  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vue-vite/icon.svg",
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vue-vite/icon.png",
   "files": {
     "source": "bundled",
     "bundledFiles": [

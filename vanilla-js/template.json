@@ -1,7 +1,7 @@
 {
   "id": "vanilla-js",
   "category": "scripting",
-  "order": 2,
+  "order": 3,
   "title": {
     "en": "Vanilla JavaScript"
   },
@@ -33,15 +33,21 @@
   "extensions": [
     {
       "publisher": "sou6900",
-      "id": "code-runner",
-      "name": "Code Runner",
-      "detail": "Run JavaScript files right from the editor toolbar."
+      "id": "language-support.typescript",
+      "name": "TypeScript Language Support",
+      "detail": "Syntax highlighting, types, and completion for TypeScript."
     },
     {
       "publisher": "sou6900",
-      "id": "language-support.typescript",
-      "name": "JavaScript / TypeScript",
-      "detail": "Rich IntelliSense, syntax, and diagnostics for JS & TS."
+      "id": "code-runner",
+      "name": "Code Runner",
+      "detail": "Run scripts and programs directly from the editor."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-formatter.prettier",
+      "name": "Prettier Code Formatter",
+      "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
     }
   ],
   "mainFile": "main.js",
@@ -57,7 +63,7 @@
     "minutes": 1,
     "needsNetwork": false
   },
-  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vanilla-js/icon.svg",
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vanilla-js/icon.png",
   "files": {
     "source": "bundled",
     "bundledFiles": [

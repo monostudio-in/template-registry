@@ -1,7 +1,7 @@
 {
   "id": "react-vite",
   "category": "web",
-  "order": 12,
+  "order": 13,
   "title": {
     "en": "React + Vite"
   },
@@ -32,14 +32,22 @@
   },
   "extensions": [
     {
-      "id": "mscode.react",
-      "name": "React",
-      "detail": "JSX/TSX snippets, component generators, and Vite controls."
+      "publisher": "sou6900",
+      "id": "language-support.react",
+      "name": "React Language Support",
+      "detail": "JSX/TSX editing support for React projects."
     },
     {
+      "publisher": "sou6900",
       "id": "language-support.typescript",
-      "name": "TS/JS",
-      "detail": "TypeScript IntelliSense and diagnostics."
+      "name": "TypeScript Language Support",
+      "detail": "Syntax highlighting, types, and completion for TypeScript."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-formatter.prettier",
+      "name": "Prettier Code Formatter",
+      "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
     }
   ],
   "vite": {
@@ -69,7 +77,7 @@
     "minutes": 2,
     "needsNetwork": true
   },
-  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/react-vite/icon.svg",
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/react-vite/icon.png",
   "files": {
     "source": "bundled",
     "bundledFiles": [
