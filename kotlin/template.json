@@ -1,0 +1,68 @@
+{
+  "id": "kotlin",
+  "category": "mobile",
+  "order": 22,
+  "title": {
+    "en": "Kotlin Starter"
+  },
+  "description": {
+    "en": "Clean Kotlin starter file for JVM and Android fundamentals."
+  },
+  "tags": [
+    "kotlin",
+    "kt",
+    "jvm",
+    "android",
+    "mobile"
+  ],
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/kotlin/icon.png",
+  "runtimes": {
+    "recommended": "native",
+    "supported": [
+      "native",
+      "alpine"
+    ]
+  },
+  "runtimePackages": {
+    "alpine": [],
+    "native": [
+      "kotlin"
+    ]
+  },
+  "extensions": [
+    {
+      "publisher": "sou6900",
+      "id": "language-support.kotlin",
+      "name": "Kotlin Language Support",
+      "detail": "Syntax highlighting and language support for Kotlin."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-runner",
+      "name": "Code Runner",
+      "detail": "Run scripts and programs directly from the editor."
+    }
+  ],
+  "mainFile": "Main.kt",
+  "namePrefix": "kotlin_app",
+  "post": {
+    "run": {
+      "kind": "command",
+      "value": "kotlinc Main.kt -include-runtime -d app.jar && java -jar app.jar"
+    }
+  },
+  "estimate": {
+    "sizeMB": 110,
+    "minutes": 3,
+    "needsNetwork": true
+  },
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "Main.kt",
+        "content": "fun main() {\n    println(\"Hello from Kotlin in Mono Studio!\")\n}\n"
+      }
+    ]
+  }
+}

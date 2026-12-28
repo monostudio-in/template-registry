@@ -1,0 +1,69 @@
+{
+  "id": "java",
+  "category": "programming",
+  "order": 21,
+  "title": {
+    "en": "Java Starter"
+  },
+  "description": {
+    "en": "Single-file Java console starter using OpenJDK."
+  },
+  "tags": [
+    "java",
+    "jvm",
+    "oop",
+    "programming"
+  ],
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/java/icon.png",
+  "runtimes": {
+    "recommended": "native",
+    "supported": [
+      "native",
+      "alpine"
+    ]
+  },
+  "runtimePackages": {
+    "alpine": [
+      "openjdk17"
+    ],
+    "native": [
+      "openjdk-17"
+    ]
+  },
+  "extensions": [
+    {
+      "publisher": "sou6900",
+      "id": "language-support.java",
+      "name": "Java Language Support",
+      "detail": "Syntax highlighting and editing support for Java."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-runner",
+      "name": "Code Runner",
+      "detail": "Run scripts and programs directly from the editor."
+    }
+  ],
+  "mainFile": "Main.java",
+  "namePrefix": "java_app",
+  "post": {
+    "run": {
+      "kind": "command",
+      "value": "javac Main.java && java Main"
+    }
+  },
+  "estimate": {
+    "sizeMB": 90,
+    "minutes": 2,
+    "needsNetwork": true
+  },
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "Main.java",
+        "content": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello from Java in Mono Studio!\");\n    }\n}\n"
+      }
+    ]
+  }
+}

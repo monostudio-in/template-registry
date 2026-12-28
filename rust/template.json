@@ -1,0 +1,74 @@
+{
+  "id": "rust",
+  "category": "programming",
+  "order": 20,
+  "title": {
+    "en": "Rust Starter"
+  },
+  "description": {
+    "en": "Minimal Rust program ready to compile with rustc or Cargo."
+  },
+  "tags": [
+    "rust",
+    "rs",
+    "systems",
+    "programming"
+  ],
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/rust/icon.png",
+  "runtimes": {
+    "recommended": "native",
+    "supported": [
+      "native",
+      "alpine"
+    ]
+  },
+  "runtimePackages": {
+    "alpine": [
+      "rust",
+      "cargo"
+    ],
+    "native": [
+      "rust"
+    ]
+  },
+  "extensions": [
+    {
+      "publisher": "sou6900",
+      "id": "language-support.rust",
+      "name": "Rust Language Support",
+      "detail": "Syntax highlighting and language support for Rust."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-runner",
+      "name": "Code Runner",
+      "detail": "Run scripts and programs directly from the editor."
+    }
+  ],
+  "mainFile": "src/main.rs",
+  "namePrefix": "rust_app",
+  "post": {
+    "run": {
+      "kind": "command",
+      "value": "cargo run"
+    }
+  },
+  "estimate": {
+    "sizeMB": 120,
+    "minutes": 3,
+    "needsNetwork": true
+  },
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "Cargo.toml",
+        "content": "[package]\nname = \"hello_rust\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+      },
+      {
+        "path": "src/main.rs",
+        "content": "fn main() {\n    println!(\"Hello from Rust in Mono Studio!\");\n}\n"
+      }
+    ]
+  }
+}

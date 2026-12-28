@@ -1,0 +1,67 @@
+{
+  "id": "dart",
+  "category": "mobile",
+  "order": 23,
+  "title": {
+    "en": "Dart Starter"
+  },
+  "description": {
+    "en": "Dart console starter for learning Dart & Flutter logic."
+  },
+  "tags": [
+    "dart",
+    "flutter",
+    "mobile",
+    "app"
+  ],
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/dart/icon.png",
+  "runtimes": {
+    "recommended": "native",
+    "supported": [
+      "native",
+      "alpine"
+    ]
+  },
+  "runtimePackages": {
+    "alpine": [],
+    "native": [
+      "dart"
+    ]
+  },
+  "extensions": [
+    {
+      "publisher": "sou6900",
+      "id": "language-support.dart",
+      "name": "Dart Language Support",
+      "detail": "Syntax highlighting and language support for Dart."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-runner",
+      "name": "Code Runner",
+      "detail": "Run scripts and programs directly from the editor."
+    }
+  ],
+  "mainFile": "main.dart",
+  "namePrefix": "dart_app",
+  "post": {
+    "run": {
+      "kind": "command",
+      "value": "dart run main.dart"
+    }
+  },
+  "estimate": {
+    "sizeMB": 100,
+    "minutes": 3,
+    "needsNetwork": true
+  },
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "main.dart",
+        "content": "void main() {\n  print(\"Hello from Dart in Mono Studio!\");\n}\n"
+      }
+    ]
+  }
+}

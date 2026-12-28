@@ -1,0 +1,40 @@
+{
+  "id": "blank-file",
+  "kind": "blank",
+  "category": "tools",
+  "order": 0,
+  "title": {
+    "en": "Blank File"
+  },
+  "description": {
+    "en": "Create a single empty file with any file extension."
+  },
+  "tags": [
+    "blank",
+    "empty",
+    "untitled",
+    "file",
+    "txt"
+  ],
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/blank-file/icon.png",
+  "runtimes": {
+    "recommended": "alpine",
+    "supported": [
+      "alpine",
+      "native"
+    ]
+  },
+  "extensions": [],
+  "files": {
+    "source": "bundled",
+    "bundledFiles": []
+  },
+  "defaultBlankExtension": ".txt",
+  "mainFile": "",
+  "namePrefix": "untitled",
+  "estimate": {
+    "sizeMB": 0,
+    "minutes": 0,
+    "needsNetwork": false
+  }
+}

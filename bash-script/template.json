@@ -1,0 +1,68 @@
+{
+  "id": "bash-script",
+  "category": "scripting",
+  "order": 25,
+  "title": {
+    "en": "Bash Script"
+  },
+  "description": {
+    "en": "Shell script starter for automation and CLI utilities."
+  },
+  "tags": [
+    "bash",
+    "sh",
+    "shell",
+    "script",
+    "cli"
+  ],
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/bash-script/icon.png",
+  "runtimes": {
+    "recommended": "alpine",
+    "supported": [
+      "alpine",
+      "native"
+    ]
+  },
+  "runtimePackages": {
+    "alpine": [
+      "bash"
+    ],
+    "native": []
+  },
+  "extensions": [
+    {
+      "publisher": "sou6900",
+      "id": "language-support.bash",
+      "name": "Bash Language Support",
+      "detail": "Syntax highlighting and editing support for shell scripts."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-runner",
+      "name": "Code Runner",
+      "detail": "Run scripts and programs directly from the editor."
+    }
+  ],
+  "mainFile": "script.sh",
+  "namePrefix": "script",
+  "post": {
+    "run": {
+      "kind": "command",
+      "value": "bash script.sh"
+    }
+  },
+  "estimate": {
+    "sizeMB": 1,
+    "minutes": 0,
+    "needsNetwork": false
+  },
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "script.sh",
+        "content": "#!/usr/bin/env bash\nset -euo pipefail\n\necho \"Hello from Bash in Mono Studio!\"\n"
+      }
+    ]
+  }
+}

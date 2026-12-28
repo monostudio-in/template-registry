@@ -1,0 +1,55 @@
+{
+  "id": "json-config",
+  "category": "tools",
+  "order": 27,
+  "title": {
+    "en": "JSON Config"
+  },
+  "description": {
+    "en": "Starter JSON data and config workspace."
+  },
+  "tags": [
+    "json",
+    "config",
+    "data",
+    "schema"
+  ],
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/json-config/icon.png",
+  "runtimes": {
+    "recommended": "alpine",
+    "supported": [
+      "alpine",
+      "native"
+    ]
+  },
+  "extensions": [
+    {
+      "publisher": "sou6900",
+      "id": "language-support.json",
+      "name": "JSON Language Support",
+      "detail": "Syntax validation and completion for JSON."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-formatter.prettier",
+      "name": "Prettier Code Formatter",
+      "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
+    }
+  ],
+  "mainFile": "config.json",
+  "namePrefix": "json_data",
+  "estimate": {
+    "sizeMB": 2,
+    "minutes": 0,
+    "needsNetwork": false
+  },
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "config.json",
+        "content": "{\n  \"name\": \"my-config\",\n  \"version\": \"1.0.0\",\n  \"enabled\": true\n}\n"
+      }
+    ]
+  }
+}

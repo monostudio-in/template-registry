@@ -1,10 +1,236 @@
 {
-  "version": "1.0.0",
+  "version": "1.2.0",
   "templates": [
+    {
+      "id": "blank-file",
+      "kind": "blank",
+      "category": "tools",
+      "order": 0,
+      "title": {
+        "en": "Blank File"
+      },
+      "description": {
+        "en": "Create a single empty file with any file extension."
+      },
+      "tags": [
+        "blank",
+        "empty",
+        "untitled",
+        "file",
+        "txt"
+      ],
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/blank-file/icon.png",
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "extensions": [],
+      "files": {
+        "source": "bundled",
+        "bundledFiles": []
+      },
+      "defaultBlankExtension": ".txt",
+      "mainFile": "",
+      "namePrefix": "untitled",
+      "estimate": {
+        "sizeMB": 0,
+        "minutes": 0,
+        "needsNetwork": false
+      }
+    },
+    {
+      "id": "mono-extension",
+      "kind": "terminal-scaffold",
+      "category": "tools",
+      "order": 1,
+      "title": {
+        "en": "Mono Studio Extension"
+      },
+      "description": {
+        "en": "Scaffold a Mono Studio extension via @monostudio/msce in Terminal."
+      },
+      "tags": [
+        "extension",
+        "msce",
+        "msxt",
+        "plugin",
+        "mono-studio",
+        "theme",
+        "lsp"
+      ],
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/mono-extension/icon.png",
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "nodejs",
+          "npm"
+        ],
+        "native": [
+          "nodejs"
+        ]
+      },
+      "extensions": [
+        {
+          "publisher": "sou6900",
+          "id": "language-support.typescript",
+          "name": "TypeScript Language Support",
+          "detail": "Syntax highlighting, types, and completion for TypeScript."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "language-support.json",
+          "name": "JSON Language Support",
+          "detail": "Syntax validation and completion for JSON."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-formatter.prettier",
+          "name": "Prettier Code Formatter",
+          "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
+        }
+      ],
+      "choices": [
+        {
+          "id": "template",
+          "title": {
+            "en": "Extension template"
+          },
+          "description": {
+            "en": "Choose an @monostudio/msce starter template to scaffold in Terminal."
+          },
+          "defaultValue": "basic",
+          "display": "radio",
+          "options": [
+            {
+              "value": "basic",
+              "label": {
+                "en": "Basic Extension (Command + Settings)"
+              },
+              "description": {
+                "en": "Starter extension with a command and configuration contribution."
+              }
+            },
+            {
+              "value": "sidebar",
+              "label": {
+                "en": "Sidebar Panel Extension (React UI)"
+              },
+              "description": {
+                "en": "Custom sidebar view rendered with React and @mscode/ui."
+              }
+            },
+            {
+              "value": "menu-option",
+              "label": {
+                "en": "Menu Option Extension"
+              },
+              "description": {
+                "en": "Adds static and dynamic menu actions to the editor title bar."
+              }
+            },
+            {
+              "value": "formatter",
+              "label": {
+                "en": "Code Formatter Extension"
+              },
+              "description": {
+                "en": "Document & range formatting provider with status bar indicator."
+              }
+            },
+            {
+              "value": "lsp",
+              "label": {
+                "en": "LSP Language Client Extension"
+              },
+              "description": {
+                "en": "Connects a Language Server via mscode.lsp."
+              }
+            },
+            {
+              "value": "color-theme",
+              "label": {
+                "en": "Color Theme Extension"
+              },
+              "description": {
+                "en": "Dark and light color themes for Mono Studio."
+              }
+            },
+            {
+              "value": "icon-theme",
+              "label": {
+                "en": "File Icon Theme Extension"
+              },
+              "description": {
+                "en": "Custom file and folder icons for the explorer."
+              }
+            },
+            {
+              "value": "product-icon-theme",
+              "label": {
+                "en": "Product Icon Theme Extension"
+              },
+              "description": {
+                "en": "Custom UI product icons (activity bar, commands, badges)."
+              }
+            },
+            {
+              "value": "snippets",
+              "label": {
+                "en": "Code Snippets Extension"
+              },
+              "description": {
+                "en": "Reusable code snippets for one or more languages."
+              }
+            },
+            {
+              "value": "localization",
+              "label": {
+                "en": "Localization / Language Pack Extension"
+              },
+              "description": {
+                "en": "Translates Mono Studio UI strings and includes l10n bundles."
+              }
+            }
+          ]
+        }
+      ],
+      "scaffoldCommand": "npx -y @monostudio/msce",
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "README.md",
+            "content": "# {{projectName}}\n\nSelected template: `{{choice:template}}`\n\n```bash\nnpx -y @monostudio/msce\n```\n"
+          }
+        ]
+      },
+      "mainFile": "README.md",
+      "namePrefix": "ms_ext",
+      "post": {
+        "run": {
+          "kind": "command",
+          "value": "npx -y @monostudio/msce"
+        }
+      },
+      "estimate": {
+        "sizeMB": 25,
+        "minutes": 1,
+        "needsNetwork": true
+      }
+    },
     {
       "id": "html",
       "category": "web",
-      "order": 1,
+      "order": 2,
       "title": {
         "en": "HTML / CSS / JS"
       },
@@ -34,14 +260,20 @@
         {
           "publisher": "sou6900",
           "id": "language-support.html",
-          "name": "HTML Support",
+          "name": "HTML Language Support",
           "detail": "Syntax highlighting, snippets, and tag completion for HTML."
         },
         {
           "publisher": "sou6900",
           "id": "liveserver",
           "name": "Live Server",
-          "detail": "Instant local preview with live reload in Mono Browser."
+          "detail": "Local dev server with live reload for web apps."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-formatter.prettier",
+          "name": "Prettier Code Formatter",
+          "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
         }
       ],
       "mainFile": "index.html",
@@ -77,9 +309,158 @@
       }
     },
     {
+      "id": "expo-web",
+      "kind": "terminal-scaffold",
+      "category": "mobile",
+      "order": 2,
+      "title": {
+        "en": "Expo Web (React Native)"
+      },
+      "description": {
+        "en": "Build cross-platform Expo & React Native apps with instant Web preview and Expo Go support."
+      },
+      "tags": [
+        "expo",
+        "expo-web",
+        "react-native",
+        "mobile",
+        "web",
+        "ios",
+        "android",
+        "router"
+      ],
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/expo-web/icon.png",
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "nodejs",
+          "npm"
+        ],
+        "native": [
+          "nodejs"
+        ]
+      },
+      "extensions": [
+        {
+          "publisher": "monostudio",
+          "id": "expo-web",
+          "name": "Expo Web",
+          "detail": "Preview toolbar, Expo Go QR launcher, package manager, logs, snippets & JSX tools."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "language-support.react",
+          "name": "React Language Support",
+          "detail": "JSX/TSX editing support for Expo components."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "language-support.typescript",
+          "name": "TypeScript Language Support",
+          "detail": "Type checking, IntelliSense, and dot completion."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "language-support.json",
+          "name": "JSON Language Support",
+          "detail": "Editing support for app.json and package.json."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-formatter.prettier",
+          "name": "Prettier Code Formatter",
+          "detail": "Format React Native TypeScript/JS files cleanly."
+        }
+      ],
+      "choices": [
+        {
+          "id": "template",
+          "title": {
+            "en": "Expo template"
+          },
+          "description": {
+            "en": "Choose a starter template to scaffold in Terminal."
+          },
+          "defaultValue": "blank-typescript",
+          "display": "radio",
+          "options": [
+            {
+              "value": "blank",
+              "label": {
+                "en": "Blank (JavaScript)"
+              },
+              "description": {
+                "en": "Clean Expo JavaScript project with minimal setup."
+              },
+              "scaffoldCommand": "npx -y create-expo-app@latest . --template blank --yes && npx expo install react-dom react-native-web @expo/metro-runtime"
+            },
+            {
+              "value": "blank-typescript",
+              "label": {
+                "en": "Blank (TypeScript)"
+              },
+              "description": {
+                "en": "Recommended TypeScript starter ready for Expo Web & Expo Go."
+              },
+              "scaffoldCommand": "npx -y create-expo-app@latest . --template blank-typescript --yes && npx expo install react-dom react-native-web @expo/metro-runtime"
+            },
+            {
+              "value": "tabs",
+              "label": {
+                "en": "Tabs (Expo Router)"
+              },
+              "description": {
+                "en": "Multi-screen file-based navigation with Expo Router tabs."
+              },
+              "scaffoldCommand": "npx -y create-expo-app@latest . --template tabs --yes"
+            },
+            {
+              "value": "single-screen",
+              "label": {
+                "en": "Single Screen Demo"
+              },
+              "description": {
+                "en": "Quick interactive counter & theme demo configured for Web preview."
+              },
+              "scaffoldCommand": "npx -y create-expo-app@latest . --template blank-typescript --yes && npx expo install react-dom react-native-web @expo/metro-runtime lucide-react-native"
+            }
+          ]
+        }
+      ],
+      "scaffoldCommand": "npx -y create-expo-app@latest . --template {{choice:template}} --yes && npx expo install react-dom react-native-web @expo/metro-runtime",
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "README.md",
+            "content": "# {{projectName}}\n\nExpo Web / React Native project.\n\n- Template: `{{choice:template}}`\n\n```bash\nnpx expo start --web\n```\n"
+          }
+        ]
+      },
+      "mainFile": "README.md",
+      "namePrefix": "expo_app",
+      "post": {
+        "run": {
+          "kind": "command",
+          "value": "npx expo start --web"
+        }
+      },
+      "estimate": {
+        "sizeMB": 140,
+        "minutes": 3,
+        "needsNetwork": true
+      }
+    },
+    {
       "id": "vanilla-js",
       "category": "scripting",
-      "order": 2,
+      "order": 3,
       "title": {
         "en": "Vanilla JavaScript"
       },
@@ -111,15 +492,21 @@
       "extensions": [
         {
           "publisher": "sou6900",
-          "id": "code-runner",
-          "name": "Code Runner",
-          "detail": "Run JavaScript files right from the editor toolbar."
+          "id": "language-support.typescript",
+          "name": "TypeScript Language Support",
+          "detail": "Syntax highlighting, types, and completion for TypeScript."
         },
         {
           "publisher": "sou6900",
-          "id": "language-support.typescript",
-          "name": "JavaScript / TypeScript",
-          "detail": "Rich IntelliSense, syntax, and diagnostics for JS & TS."
+          "id": "code-runner",
+          "name": "Code Runner",
+          "detail": "Run scripts and programs directly from the editor."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-formatter.prettier",
+          "name": "Prettier Code Formatter",
+          "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
         }
       ],
       "mainFile": "main.js",
@@ -157,7 +544,7 @@
     {
       "id": "python",
       "category": "scripting",
-      "order": 10,
+      "order": 11,
       "title": {
         "en": "Python"
       },
@@ -187,14 +574,16 @@
       },
       "extensions": [
         {
-          "id": "ms-python.python",
-          "name": "Python Language",
-          "detail": "IntelliSense, linting, and Python display window."
+          "publisher": "sou6900",
+          "id": "language-support.python",
+          "name": "Python Language Support",
+          "detail": "Syntax highlighting and editing support for Python."
         },
         {
+          "publisher": "sou6900",
           "id": "code-runner",
           "name": "Code Runner",
-          "detail": "Run Python scripts in one tap."
+          "detail": "Run scripts and programs directly from the editor."
         }
       ],
       "mainFile": "main.py",
@@ -210,7 +599,7 @@
         "minutes": 1,
         "needsNetwork": false
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/python/icon.svg",
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/python/icon.png",
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -228,7 +617,7 @@
     {
       "id": "typescript",
       "category": "programming",
-      "order": 11,
+      "order": 12,
       "title": {
         "en": "TypeScript"
       },
@@ -258,14 +647,22 @@
       },
       "extensions": [
         {
+          "publisher": "sou6900",
           "id": "language-support.typescript",
-          "name": "TS/JS",
-          "detail": "IntelliSense, diagnostics, and debugging for TypeScript."
+          "name": "TypeScript Language Support",
+          "detail": "Syntax highlighting, types, and completion for TypeScript."
         },
         {
+          "publisher": "sou6900",
           "id": "code-runner",
           "name": "Code Runner",
-          "detail": "Run scripts quickly from the toolbar."
+          "detail": "Run scripts and programs directly from the editor."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-formatter.prettier",
+          "name": "Prettier Code Formatter",
+          "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
         }
       ],
       "mainFile": "src/index.ts",
@@ -287,7 +684,7 @@
         "minutes": 1,
         "needsNetwork": true
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/typescript/icon.svg",
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/typescript/icon.png",
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -309,7 +706,7 @@
     {
       "id": "react-vite",
       "category": "web",
-      "order": 12,
+      "order": 13,
       "title": {
         "en": "React + Vite"
       },
@@ -340,14 +737,22 @@
       },
       "extensions": [
         {
-          "id": "mscode.react",
-          "name": "React",
-          "detail": "JSX/TSX snippets, component generators, and Vite controls."
+          "publisher": "sou6900",
+          "id": "language-support.react",
+          "name": "React Language Support",
+          "detail": "JSX/TSX editing support for React projects."
         },
         {
+          "publisher": "sou6900",
           "id": "language-support.typescript",
-          "name": "TS/JS",
-          "detail": "TypeScript IntelliSense and diagnostics."
+          "name": "TypeScript Language Support",
+          "detail": "Syntax highlighting, types, and completion for TypeScript."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-formatter.prettier",
+          "name": "Prettier Code Formatter",
+          "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
         }
       ],
       "vite": {
@@ -377,7 +782,7 @@
         "minutes": 2,
         "needsNetwork": true
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/react-vite/icon.svg",
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/react-vite/icon.png",
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -411,7 +816,7 @@
     {
       "id": "vue-vite",
       "category": "web",
-      "order": 13,
+      "order": 14,
       "title": {
         "en": "Vue + Vite"
       },
@@ -442,14 +847,22 @@
       },
       "extensions": [
         {
+          "publisher": "sou6900",
           "id": "language-support.vue",
-          "name": "Vue",
-          "detail": "Vue SFC language support powered by Volar."
+          "name": "Vue Language Support",
+          "detail": "Syntax highlighting and editing support for Vue SFCs."
         },
         {
+          "publisher": "sou6900",
           "id": "language-support.typescript",
-          "name": "TS/JS",
-          "detail": "JavaScript & TypeScript IntelliSense."
+          "name": "TypeScript Language Support",
+          "detail": "Syntax highlighting, types, and completion for TypeScript."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-formatter.prettier",
+          "name": "Prettier Code Formatter",
+          "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
         }
       ],
       "vite": {
@@ -479,7 +892,7 @@
         "minutes": 2,
         "needsNetwork": true
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vue-vite/icon.svg",
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/vue-vite/icon.png",
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -509,7 +922,7 @@
     {
       "id": "node-express",
       "category": "web",
-      "order": 14,
+      "order": 15,
       "title": {
         "en": "Node.js + Express"
       },
@@ -540,9 +953,22 @@
       },
       "extensions": [
         {
+          "publisher": "sou6900",
           "id": "language-support.typescript",
-          "name": "TS/JS",
-          "detail": "JavaScript IntelliSense and debugging."
+          "name": "TypeScript Language Support",
+          "detail": "Syntax highlighting, types, and completion for TypeScript."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "language-support.json",
+          "name": "JSON Language Support",
+          "detail": "Syntax validation and completion for JSON."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-formatter.prettier",
+          "name": "Prettier Code Formatter",
+          "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
         }
       ],
       "mainFile": "server.js",
@@ -564,7 +990,7 @@
         "minutes": 1,
         "needsNetwork": true
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/node-express/icon.svg",
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/node-express/icon.png",
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -586,7 +1012,7 @@
     {
       "id": "cpp",
       "category": "programming",
-      "order": 15,
+      "order": 16,
       "title": {
         "en": "C++"
       },
@@ -617,14 +1043,16 @@
       },
       "extensions": [
         {
+          "publisher": "sou6900",
           "id": "language-support.cpp",
-          "name": "C/C++",
-          "detail": "Syntax, completions, and diagnostics for C/C++."
+          "name": "C++ Language Support",
+          "detail": "Syntax highlighting and editing support for C/C++."
         },
         {
+          "publisher": "sou6900",
           "id": "code-runner",
           "name": "Code Runner",
-          "detail": "Compile and run C++ files in one tap."
+          "detail": "Run scripts and programs directly from the editor."
         }
       ],
       "mainFile": "main.cpp",
@@ -640,7 +1068,7 @@
         "minutes": 1,
         "needsNetwork": false
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/cpp/icon.svg",
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/cpp/icon.png",
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -658,7 +1086,7 @@
     {
       "id": "sql-sqlite",
       "category": "database",
-      "order": 16,
+      "order": 17,
       "title": {
         "en": "SQL (SQLite)"
       },
@@ -689,9 +1117,10 @@
       },
       "extensions": [
         {
+          "publisher": "sou6900",
           "id": "language-support.sql",
-          "name": "SQL",
-          "detail": "Schema-aware SQL completions, diagnostics, and formatting."
+          "name": "SQL Language Support",
+          "detail": "Syntax highlighting and queries support for SQL."
         }
       ],
       "mainFile": "schema.sql",
@@ -707,7 +1136,7 @@
         "minutes": 1,
         "needsNetwork": false
       },
-      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/sql-sqlite/icon.svg",
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/sql-sqlite/icon.png",
       "files": {
         "source": "bundled",
         "bundledFiles": [
@@ -722,6 +1151,540 @@
           {
             "path": "schema.sql",
             "content": "CREATE TABLE IF NOT EXISTS users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL,\n  email TEXT UNIQUE NOT NULL,\n  created_at TEXT DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE IF NOT EXISTS notes (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  user_id INTEGER NOT NULL,\n  title TEXT NOT NULL,\n  body TEXT,\n  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE\n);\n\nINSERT INTO users (name, email) VALUES\n  ('Alice', 'alice@example.com'),\n  ('Bob', 'bob@example.com');\n\nINSERT INTO notes (user_id, title, body) VALUES\n  (1, 'First Note', 'Hello from SQLite!');\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rust",
+      "category": "programming",
+      "order": 20,
+      "title": {
+        "en": "Rust Starter"
+      },
+      "description": {
+        "en": "Minimal Rust program ready to compile with rustc or Cargo."
+      },
+      "tags": [
+        "rust",
+        "rs",
+        "systems",
+        "programming"
+      ],
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/rust/icon.png",
+      "runtimes": {
+        "recommended": "native",
+        "supported": [
+          "native",
+          "alpine"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "rust",
+          "cargo"
+        ],
+        "native": [
+          "rust"
+        ]
+      },
+      "extensions": [
+        {
+          "publisher": "sou6900",
+          "id": "language-support.rust",
+          "name": "Rust Language Support",
+          "detail": "Syntax highlighting and language support for Rust."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-runner",
+          "name": "Code Runner",
+          "detail": "Run scripts and programs directly from the editor."
+        }
+      ],
+      "mainFile": "src/main.rs",
+      "namePrefix": "rust_app",
+      "post": {
+        "run": {
+          "kind": "command",
+          "value": "cargo run"
+        }
+      },
+      "estimate": {
+        "sizeMB": 120,
+        "minutes": 3,
+        "needsNetwork": true
+      },
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "Cargo.toml",
+            "content": "[package]\nname = \"hello_rust\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+          },
+          {
+            "path": "src/main.rs",
+            "content": "fn main() {\n    println!(\"Hello from Rust in Mono Studio!\");\n}\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "java",
+      "category": "programming",
+      "order": 21,
+      "title": {
+        "en": "Java Starter"
+      },
+      "description": {
+        "en": "Single-file Java console starter using OpenJDK."
+      },
+      "tags": [
+        "java",
+        "jvm",
+        "oop",
+        "programming"
+      ],
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/java/icon.png",
+      "runtimes": {
+        "recommended": "native",
+        "supported": [
+          "native",
+          "alpine"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "openjdk17"
+        ],
+        "native": [
+          "openjdk-17"
+        ]
+      },
+      "extensions": [
+        {
+          "publisher": "sou6900",
+          "id": "language-support.java",
+          "name": "Java Language Support",
+          "detail": "Syntax highlighting and editing support for Java."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-runner",
+          "name": "Code Runner",
+          "detail": "Run scripts and programs directly from the editor."
+        }
+      ],
+      "mainFile": "Main.java",
+      "namePrefix": "java_app",
+      "post": {
+        "run": {
+          "kind": "command",
+          "value": "javac Main.java && java Main"
+        }
+      },
+      "estimate": {
+        "sizeMB": 90,
+        "minutes": 2,
+        "needsNetwork": true
+      },
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "Main.java",
+            "content": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello from Java in Mono Studio!\");\n    }\n}\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kotlin",
+      "category": "mobile",
+      "order": 22,
+      "title": {
+        "en": "Kotlin Starter"
+      },
+      "description": {
+        "en": "Clean Kotlin starter file for JVM and Android fundamentals."
+      },
+      "tags": [
+        "kotlin",
+        "kt",
+        "jvm",
+        "android",
+        "mobile"
+      ],
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/kotlin/icon.png",
+      "runtimes": {
+        "recommended": "native",
+        "supported": [
+          "native",
+          "alpine"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [],
+        "native": [
+          "kotlin"
+        ]
+      },
+      "extensions": [
+        {
+          "publisher": "sou6900",
+          "id": "language-support.kotlin",
+          "name": "Kotlin Language Support",
+          "detail": "Syntax highlighting and language support for Kotlin."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-runner",
+          "name": "Code Runner",
+          "detail": "Run scripts and programs directly from the editor."
+        }
+      ],
+      "mainFile": "Main.kt",
+      "namePrefix": "kotlin_app",
+      "post": {
+        "run": {
+          "kind": "command",
+          "value": "kotlinc Main.kt -include-runtime -d app.jar && java -jar app.jar"
+        }
+      },
+      "estimate": {
+        "sizeMB": 110,
+        "minutes": 3,
+        "needsNetwork": true
+      },
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "Main.kt",
+            "content": "fun main() {\n    println(\"Hello from Kotlin in Mono Studio!\")\n}\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dart",
+      "category": "mobile",
+      "order": 23,
+      "title": {
+        "en": "Dart Starter"
+      },
+      "description": {
+        "en": "Dart console starter for learning Dart & Flutter logic."
+      },
+      "tags": [
+        "dart",
+        "flutter",
+        "mobile",
+        "app"
+      ],
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/dart/icon.png",
+      "runtimes": {
+        "recommended": "native",
+        "supported": [
+          "native",
+          "alpine"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [],
+        "native": [
+          "dart"
+        ]
+      },
+      "extensions": [
+        {
+          "publisher": "sou6900",
+          "id": "language-support.dart",
+          "name": "Dart Language Support",
+          "detail": "Syntax highlighting and language support for Dart."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-runner",
+          "name": "Code Runner",
+          "detail": "Run scripts and programs directly from the editor."
+        }
+      ],
+      "mainFile": "main.dart",
+      "namePrefix": "dart_app",
+      "post": {
+        "run": {
+          "kind": "command",
+          "value": "dart run main.dart"
+        }
+      },
+      "estimate": {
+        "sizeMB": 100,
+        "minutes": 3,
+        "needsNetwork": true
+      },
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "main.dart",
+            "content": "void main() {\n  print(\"Hello from Dart in Mono Studio!\");\n}\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "php-lamp",
+      "category": "web",
+      "order": 24,
+      "title": {
+        "en": "PHP / LAMP Starter"
+      },
+      "description": {
+        "en": "Starter PHP web page configured for the LAMP extension."
+      },
+      "tags": [
+        "php",
+        "lamp",
+        "apache",
+        "mysql",
+        "web",
+        "backend"
+      ],
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/php-lamp/icon.png",
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "php"
+        ],
+        "native": [
+          "php"
+        ]
+      },
+      "extensions": [
+        {
+          "publisher": "sou6900",
+          "id": "language-support.php",
+          "name": "PHP Language Support",
+          "detail": "Syntax highlighting and editing support for PHP."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "lamp",
+          "name": "LAMP",
+          "detail": "Local Apache, MySQL/MariaDB, and PHP stack."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "language-support.html",
+          "name": "HTML Language Support",
+          "detail": "Syntax highlighting, snippets, and tag completion for HTML."
+        }
+      ],
+      "mainFile": "index.php",
+      "namePrefix": "php_site",
+      "post": {
+        "run": {
+          "kind": "command",
+          "value": "php -S 127.0.0.1:8000"
+        }
+      },
+      "estimate": {
+        "sizeMB": 30,
+        "minutes": 1,
+        "needsNetwork": true
+      },
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "index.php",
+            "content": "<?php\n$name = \"Mono Studio\";\n?>\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>PHP Starter</title>\n</head>\n<body>\n  <h1>Hello from <?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>!</h1>\n</body>\n</html>\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bash-script",
+      "category": "scripting",
+      "order": 25,
+      "title": {
+        "en": "Bash Script"
+      },
+      "description": {
+        "en": "Shell script starter for automation and CLI utilities."
+      },
+      "tags": [
+        "bash",
+        "sh",
+        "shell",
+        "script",
+        "cli"
+      ],
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/bash-script/icon.png",
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "runtimePackages": {
+        "alpine": [
+          "bash"
+        ],
+        "native": []
+      },
+      "extensions": [
+        {
+          "publisher": "sou6900",
+          "id": "language-support.bash",
+          "name": "Bash Language Support",
+          "detail": "Syntax highlighting and editing support for shell scripts."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-runner",
+          "name": "Code Runner",
+          "detail": "Run scripts and programs directly from the editor."
+        }
+      ],
+      "mainFile": "script.sh",
+      "namePrefix": "script",
+      "post": {
+        "run": {
+          "kind": "command",
+          "value": "bash script.sh"
+        }
+      },
+      "estimate": {
+        "sizeMB": 1,
+        "minutes": 0,
+        "needsNetwork": false
+      },
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "script.sh",
+            "content": "#!/usr/bin/env bash\nset -euo pipefail\n\necho \"Hello from Bash in Mono Studio!\"\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markdown-docs",
+      "category": "tools",
+      "order": 26,
+      "title": {
+        "en": "Markdown Docs"
+      },
+      "description": {
+        "en": "Documentation starter with live Markdown preview."
+      },
+      "tags": [
+        "markdown",
+        "md",
+        "docs",
+        "readme",
+        "writing"
+      ],
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/markdown-docs/icon.png",
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "extensions": [
+        {
+          "publisher": "sou6900",
+          "id": "markdown-previewer",
+          "name": "Markdown Previewer",
+          "detail": "Live preview for Markdown documents."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-formatter.prettier",
+          "name": "Prettier Code Formatter",
+          "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
+        }
+      ],
+      "mainFile": "README.md",
+      "namePrefix": "docs",
+      "estimate": {
+        "sizeMB": 2,
+        "minutes": 0,
+        "needsNetwork": false
+      },
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "README.md",
+            "content": "# Project Documentation\n\nWrite notes, specs, and guides in **Markdown**.\n\n- Use Markdown Previewer to render live.\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "json-config",
+      "category": "tools",
+      "order": 27,
+      "title": {
+        "en": "JSON Config"
+      },
+      "description": {
+        "en": "Starter JSON data and config workspace."
+      },
+      "tags": [
+        "json",
+        "config",
+        "data",
+        "schema"
+      ],
+      "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/json-config/icon.png",
+      "runtimes": {
+        "recommended": "alpine",
+        "supported": [
+          "alpine",
+          "native"
+        ]
+      },
+      "extensions": [
+        {
+          "publisher": "sou6900",
+          "id": "language-support.json",
+          "name": "JSON Language Support",
+          "detail": "Syntax validation and completion for JSON."
+        },
+        {
+          "publisher": "sou6900",
+          "id": "code-formatter.prettier",
+          "name": "Prettier Code Formatter",
+          "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
+        }
+      ],
+      "mainFile": "config.json",
+      "namePrefix": "json_data",
+      "estimate": {
+        "sizeMB": 2,
+        "minutes": 0,
+        "needsNetwork": false
+      },
+      "files": {
+        "source": "bundled",
+        "bundledFiles": [
+          {
+            "path": "config.json",
+            "content": "{\n  \"name\": \"my-config\",\n  \"version\": \"1.0.0\",\n  \"enabled\": true\n}\n"
           }
         ]
       }

@@ -1,0 +1,186 @@
+{
+  "id": "mono-extension",
+  "kind": "terminal-scaffold",
+  "category": "tools",
+  "order": 1,
+  "title": {
+    "en": "Mono Studio Extension"
+  },
+  "description": {
+    "en": "Scaffold a Mono Studio extension via @monostudio/msce in Terminal."
+  },
+  "tags": [
+    "extension",
+    "msce",
+    "msxt",
+    "plugin",
+    "mono-studio",
+    "theme",
+    "lsp"
+  ],
+  "thumbnail": "https://cdn.jsdelivr.net/gh/monostudio-in/template-registry@main/mono-extension/icon.png",
+  "runtimes": {
+    "recommended": "alpine",
+    "supported": [
+      "alpine",
+      "native"
+    ]
+  },
+  "runtimePackages": {
+    "alpine": [
+      "nodejs",
+      "npm"
+    ],
+    "native": [
+      "nodejs"
+    ]
+  },
+  "extensions": [
+    {
+      "publisher": "sou6900",
+      "id": "language-support.typescript",
+      "name": "TypeScript Language Support",
+      "detail": "Syntax highlighting, types, and completion for TypeScript."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "language-support.json",
+      "name": "JSON Language Support",
+      "detail": "Syntax validation and completion for JSON."
+    },
+    {
+      "publisher": "sou6900",
+      "id": "code-formatter.prettier",
+      "name": "Prettier Code Formatter",
+      "detail": "Opinionated code formatter for JS/TS/HTML/CSS/JSON/Markdown."
+    }
+  ],
+  "choices": [
+    {
+      "id": "template",
+      "title": {
+        "en": "Extension template"
+      },
+      "description": {
+        "en": "Choose an @monostudio/msce starter template to scaffold in Terminal."
+      },
+      "defaultValue": "basic",
+      "display": "radio",
+      "options": [
+        {
+          "value": "basic",
+          "label": {
+            "en": "Basic Extension (Command + Settings)"
+          },
+          "description": {
+            "en": "Starter extension with a command and configuration contribution."
+          }
+        },
+        {
+          "value": "sidebar",
+          "label": {
+            "en": "Sidebar Panel Extension (React UI)"
+          },
+          "description": {
+            "en": "Custom sidebar view rendered with React and @mscode/ui."
+          }
+        },
+        {
+          "value": "menu-option",
+          "label": {
+            "en": "Menu Option Extension"
+          },
+          "description": {
+            "en": "Adds static and dynamic menu actions to the editor title bar."
+          }
+        },
+        {
+          "value": "formatter",
+          "label": {
+            "en": "Code Formatter Extension"
+          },
+          "description": {
+            "en": "Document & range formatting provider with status bar indicator."
+          }
+        },
+        {
+          "value": "lsp",
+          "label": {
+            "en": "LSP Language Client Extension"
+          },
+          "description": {
+            "en": "Connects a Language Server via mscode.lsp."
+          }
+        },
+        {
+          "value": "color-theme",
+          "label": {
+            "en": "Color Theme Extension"
+          },
+          "description": {
+            "en": "Dark and light color themes for Mono Studio."
+          }
+        },
+        {
+          "value": "icon-theme",
+          "label": {
+            "en": "File Icon Theme Extension"
+          },
+          "description": {
+            "en": "Custom file and folder icons for the explorer."
+          }
+        },
+        {
+          "value": "product-icon-theme",
+          "label": {
+            "en": "Product Icon Theme Extension"
+          },
+          "description": {
+            "en": "Custom UI product icons (activity bar, commands, badges)."
+          }
+        },
+        {
+          "value": "snippets",
+          "label": {
+            "en": "Code Snippets Extension"
+          },
+          "description": {
+            "en": "Reusable code snippets for one or more languages."
+          }
+        },
+        {
+          "value": "localization",
+          "label": {
+            "en": "Localization / Language Pack Extension"
+          },
+          "description": {
+            "en": "Translates Mono Studio UI strings and includes l10n bundles."
+          }
+        }
+      ]
+    }
+  ],
+  "scaffoldCommand": "npx -y @monostudio/msce",
+  "files": {
+    "source": "bundled",
+    "bundledFiles": [
+      {
+        "path": "README.md",
+        "content": "# {{projectName}}\n\nSelected template: `{{choice:template}}`\n\n```bash\nnpx -y @monostudio/msce\n```\n"
+      }
+    ]
+  },
+  "mainFile": "README.md",
+  "namePrefix": "ms_ext",
+  "post": {
+    "run": {
+      "kind": "command",
+      "value": "npx -y @monostudio/msce"
+    }
+  },
+  "estimate": {
+    "sizeMB": 25,
+    "minutes": 1,
+    "needsNetwork": true
+  }
+}
